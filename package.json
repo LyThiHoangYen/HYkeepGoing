@@ -1,0 +1,13 @@
+{
+  "name": "hykeepgoing",
+  "version": "1.0.0",
+  "description": "Personal life manager - Tasks, Finance, Goals",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

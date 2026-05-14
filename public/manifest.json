@@ -1,0 +1,24 @@
+{
+  "name": "HYkeepgoing",
+  "short_name": "HYkeepgoing",
+  "description": "Quản lý công việc, tài chính, mục tiêu cá nhân",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff5f7",
+  "theme_color": "#f8a5c2",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f8a5c2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="HYkeepgoing" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>HYkeepgoing — Keep going, Yến 🌸</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="apple-touch-icon.svg" />
+<link rel="manifest" href="manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- decorative gradient blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">HY</div>
+    <div>
+      <div class="brand-name">HYkeepgoing</div>
+      <div class="brand-sub">Keep going, Yến 🌸</div>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-btn active" data-view="dashboard">
+      <span class="nav-icon">🏠</span><span class="nav-label">Tổng quan</span>
+    </button>
+    <button class="nav-btn" data-view="tasks">
+      <span class="nav-icon">✨</span><span class="nav-label">Công việc</span>
+    </button>
+    <button class="nav-btn" data-view="finance">
+      <span class="nav-icon">💖</span><span class="nav-label">Tài chính</span>
+    </button>
+    <button class="nav-btn" data-view="goals">
+      <span class="nav-icon">🌟</span><span class="nav-label">Mục tiêu</span>
+    </button>
+  </nav>
+  <div class="quote">
+    <div class="quote-icon">🌸</div>
+    <div class="quote-text" id="quote"></div>
+  </div>
+</aside>
+
+<main class="content">
+  <!-- ============== DASHBOARD ============== -->
+  <section class="view active" id="view-dashboard">
+    <!-- Hero greeting -->
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-date" id="hero-date"></div>
+        <h1 class="hero-greeting" id="hero-greeting">Chào Yến 🌸</h1>
+        <p class="hero-sub" id="hero-sub"></p>
+      </div>
+      <div class="hero-illu">
+        <div class="float-emoji f1">🌸</div>
+        <div class="float-emoji f2">✨</div>
+        <div class="float-emoji f3">💖</div>
+      </div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="stat-grid">
+      <div class="stat-card stat-tasks">
+        <div class="stat-icon">✨</div>
+        <div class="stat-content">
+          <div class="stat-label">Việc đang làm</div>
+          <div class="stat-value" id="stat-tasks-open">—</div>
+          <div class="stat-sub" id="stat-tasks-done">Đã xong: 0</div>
+        </div>
+      </div>
+      <div class="stat-card stat-goals">
+        <div class="stat-icon">🌟</div>
+        <div class="stat-content">
+          <div class="stat-label">Mục tiêu</div>
+          <div class="stat-value" id="stat-goals-active">—</div>
+          <div class="stat-sub">đang theo đuổi</div>
+        </div>
+      </div>
+      <div class="stat-card stat-income">
+        <div class="stat-icon">💰</div>
+        <div class="stat-content">
+          <div class="stat-label">Thu tháng này</div>
+          <div class="stat-value" id="stat-income">—</div>
+        </div>
+      </div>
+      <div class="stat-card stat-balance">
+        <div class="stat-icon">💎</div>
+        <div class="stat-content">
+          <div class="stat-label">Số dư</div>
+          <div class="stat-value" id="stat-balance">—</div>
+          <div class="stat-sub" id="stat-expense">Chi: 0₫</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column: Today's tasks + Active goals -->
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>Việc hôm nay</h3>
+            <p class="panel-sub">Những việc cần ưu tiên</p>
+          </div>
+          <button class="panel-link" data-view-link="tasks">Tất cả →</button>
+        </div>
+        <div id="today-tasks" class="mini-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>Mục tiêu đang đuổi</h3>
+            <p class="panel-sub">Tiến độ hiện tại</p>
+          </div>
+          <button class="panel-link" data-view-link="goals">Tất cả →</button>
+        </div>
+        <div id="active-goals" class="goal-mini-list"></div>
+      </div>
+    </div>
+
+    <!-- Spending overview -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3>Chi tiêu tháng này</h3>
+          <p class="panel-sub">Theo danh mục</p>
+        </div>
+        <button class="panel-link" data-view-link="finance">Chi tiết →</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="donut-wrap">
+          <canvas id="chart-categories"></canvas>
+        </div>
+        <div id="category-legend" class="legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TASKS ============== -->
+  <section class="view" id="view-tasks">
+    <header class="view-header">
+      <div>
+        <h1>Công việc ✨</h1>
+        <p class="muted">Quản lý mọi việc Yến cần làm</p>
+      </div>
+      <button class="btn primary" id="btn-add-task">+ Thêm việc</button>
+    </header>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Tất cả</button>
+      <button class="filter-btn" data-filter="todo">Chưa làm</button>
+      <button class="filter-btn" data-filter="doing">Đang làm</button>
+      <button class="filter-btn" data-filter="done">Đã xong</button>
+    </div>
+    <div id="task-board" class="kanban"></div>
+  </section>
+
+  <!-- ============== FINANCE ============== -->
+  <section class="view" id="view-finance">
+    <header class="view-header">
+      <div>
+        <h1>Tài chính 💖</h1>
+        <p class="muted">Theo dõi thu chi của Yến</p>
+      </div>
+      <button class="btn primary" id="btn-add-tx">+ Thêm giao dịch</button>
+    </header>
+
+    <div class="finance-summary">
+      <div class="finance-card balance-big">
+        <div class="balance-label">Số dư tháng này</div>
+        <div class="balance-value" id="fin-balance">0 ₫</div>
+        <div class="balance-detail">
+          <span class="trend up">⬆ Thu <b id="fin-income">0 ₫</b></span>
+          <span class="trend down">⬇ Chi <b id="fin-expense">0 ₫</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Chi theo danh mục</h3>
+        </div>
+        <div class="chart-wrap">
+          <div class="donut-wrap">
+            <canvas id="chart-fin-donut"></canvas>
+          </div>
+          <div id="fin-by-category" class="legend"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h3>30 ngày gần đây</h3>
+        </div>
+        <div class="line-wrap">
+          <canvas id="chart-trend"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h3>Lịch sử giao dịch</h3>
+      </div>
+      <div id="tx-list" class="card-list"></div>
+    </div>
+  </section>
+
+  <!-- ============== GOALS ============== -->
+  <section class="view" id="view-goals">
+    <header class="view-header">
+      <div>
+        <h1>Mục tiêu 🌟</h1>
+        <p class="muted">Ước mơ và dự định tương lai</p>
+      </div>
+      <button class="btn primary" id="btn-add-goal">+ Thêm mục tiêu</button>
+    </header>
+    <div id="goal-list" class="goal-grid"></div>
+  </section>
+</main>
+
+<!-- TASK MODAL -->
+<div class="modal" id="modal-task">
+  <div class="modal-box">
+    <h2 id="modal-task-title">Thêm việc</h2>
+    <form id="form-task">
+      <input type="hidden" name="id" />
+      <label>Tiêu đề<input name="title" required placeholder="Việc cần làm..." /></label>
+      <label>Mô tả<textarea name="description" rows="3" placeholder="Chi tiết (không bắt buộc)"></textarea></label>
+      <div class="row">
+        <label>Ưu tiên
+          <select name="priority">
+            <option value="low">Thấp</option>
+            <option value="medium" selected>Trung bình</option>
+            <option value="high">Cao</option>
+          </select>
+        </label>
+        <label>Hạn chót<input name="deadline" type="date" /></label>
+      </div>
+      <label>Trạng thái
+        <select name="status">
+          <option value="todo">Chưa làm</option>
+          <option value="doing">Đang làm</option>
+          <option value="done">Đã xong</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Hủy</button>
+        <button type="submit" class="btn primary">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TX MODAL -->
+<div class="modal" id="modal-tx">
+  <div class="modal-box">
+    <h2 id="modal-tx-title">Thêm giao dịch</h2>
+    <form id="form-tx">
+      <input type="hidden" name="id" />
+      <div class="type-toggle">
+        <label><input type="radio" name="type" value="expense" checked /><span>💸 Chi</span></label>
+        <label><input type="radio" name="type" value="income" /><span>💰 Thu</span></label>
+      </div>
+      <div class="row">
+        <label>Số tiền (₫)<input name="amount" type="number" min="0" step="1000" required placeholder="100000" /></label>
+        <label>Ngày<input name="date" type="date" required /></label>
+      </div>
+      <label>Danh mục
+        <input name="category" list="categories" placeholder="Chọn hoặc tự gõ" />
+        <datalist id="categories">
+          <option value="Ăn uống"></option>
+          <option value="Đi lại"></option>
+          <option value="Nhà cửa"></option>
+          <option value="Mua sắm"></option>
+          <option value="Giải trí"></option>
+          <option value="Sức khỏe"></option>
+          <option value="Học tập"></option>
+          <option value="Lương"></option>
+          <option value="Thưởng"></option>
+          <option value="Khác"></option>
+        </datalist>
+      </label>
+      <label>Ghi chú<input name="note" placeholder="(không bắt buộc)" /></label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Hủy</button>
+        <button type="submit" class="btn primary">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- GOAL MODAL -->
+<div class="modal" id="modal-goal">
+  <div class="modal-box">
+    <h2 id="modal-goal-title">Thêm mục tiêu</h2>
+    <form id="form-goal">
+      <input type="hidden" name="id" />
+      <label>Tên mục tiêu<input name="title" required placeholder="Tôi muốn..." /></label>
+      <label>Mô tả<textarea name="description" rows="3" placeholder="Vì sao Yến muốn đạt được?"></textarea></label>
+      <div class="row">
+        <label>Hạn chót<input name="deadline" type="date" /></label>
+        <label>Tiến độ (%)<input name="progress" type="number" min="0" max="100" value="0" /></label>
+      </div>
+      <label>Trạng thái
+        <select name="status">
+          <option value="active">Đang theo đuổi</option>
+          <option value="paused">Tạm dừng</option>
+          <option value="done">Đã đạt</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Hủy</button>
+        <button type="submit" class="btn primary">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MILESTONE MODAL -->
+<div class="modal" id="modal-milestone">
+  <div class="modal-box">
+    <h2>Thêm cột mốc</h2>
+    <form id="form-milestone">
+      <input type="hidden" name="goal_id" />
+      <label>Tên cột mốc<input name="title" required placeholder="Bước nhỏ..." /></label>
+      <label>Hạn chót<input name="deadline" type="date" /></label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Hủy</button>
+        <button type="submit" class="btn primary">Thêm</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
